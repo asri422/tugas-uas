@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="bank">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Islamic Boarding School App</title>
+  <link rel="manifest" href="manifest.json">
+  
+  <style>
+    .splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0096FF; /* Biru cerah (Flat Blue) */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    
+    .splash-logo {
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(45deg, #FFD700, #FFD700), 
+                  linear-gradient(45deg, #008000, #008000);
+      background-origin: border-box;
+      background-clip: content-box, border-box;
+      border: 4px solid transparent;
+      clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+    
+    .splash-text {
+      color: white;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    
+    .welcome-text {
+      font-size: 20px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+    
+    .school-text {
+      font-size: 24px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+    
+    .loading-indicator {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .loading-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .loading-dot.active {
+      background-color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Web Splash Screen -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-logo">
+      <!-- Logo placeholder - akan diganti dengan elemen Flutter nanti -->
+    </div>
+    <div class="splash-text">
+      <div class="welcome-text">Welcome to</div>
+      <div class="school-text">ISLAMIC BOARDING SCHOOL<br/>MIFTAHUL ULUM BETTET PAMEKASAN</div>
+    </div>
+    <div class="loading-indicator">
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot active"></div>
+    </div>
+  </div>
+  
+  <script src="flutter_bootstrap.js" async></script>
+  
+  <script>
+    // Sembunyikan splash screen setelah Flutter selesai dimuat
+    window.addEventListener('load', function() {
+      // Tunggu beberapa saat agar splash screen terlihat
+      setTimeout(function() {
+        const splash = document.getElementById('splashScreen');
+        if (splash) {
+          splash.style.opacity = '0';
+          setTimeout(function() {
+            splash.style.display = 'none';
+          }, 500);
+        }
+      }, 2000); // Tampilkan splash screen selama 2 detik
+    });
+  </script>
+</body>
+</html>
